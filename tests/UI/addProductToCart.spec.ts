@@ -3,7 +3,6 @@ import {test, expect} from '../../fixtures/fixture.js';
 import { CartPage } from '../../pages/cartPage.js';
 import { ProductPage } from '../../pages/productPage.js';
 import { SignupLoginPage } from '../../pages/signupLoginPage.js';
-import { validUser } from '../../data/users.js';
 
 
 test.describe('Add Product To Cart', () => {
@@ -64,7 +63,7 @@ test.describe('Add Product To Cart', () => {
         await expect(page.getByText('Cart is empty! Click here to buy products.')).toBeVisible();
     });
 
-    test('Verify cart items and quantities after login', async ({page}) => {
+    test('Verify cart items and quantities after login', async ({page, registeredUser}) => {
         await mainPage.open();
         await mainPage.firstFeaturedItem.hover();
         await mainPage.viewfirstFeaturedItem.click();
@@ -75,8 +74,8 @@ test.describe('Add Product To Cart', () => {
         await expect(mainPage.productAddedMessage).toBeVisible();
         await productPage.continueShopping.click();
         await authPage.openSignUpLoginPage();
-        await authPage.loginEmailField.fill(validUser.email);
-        await authPage.loginPasswordField.fill(validUser.password);
+        await authPage.loginEmailField.fill(registeredUser.email);
+        await authPage.loginPasswordField.fill(registeredUser.password);
         await authPage.loginButton.click();
         await expect(authPage.logoutLink).toBeVisible();
         await mainPage.cartCategory.click();
