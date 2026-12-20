@@ -3,7 +3,6 @@ import {test, expect} from '../../fixtures/fixture.js';
 import { CartPage } from '../../pages/cartPage.js';
 import { ProductPage } from '../../pages/productPage.js';
 import { SignupLoginPage } from '../../pages/signupLoginPage.js';
-import { validUser } from '../../data/users.js';
 
 
 test.describe('Add Product To Cart', () => {
@@ -64,22 +63,27 @@ test.describe('Add Product To Cart', () => {
         await expect(page.getByText('Cart is empty! Click here to buy products.')).toBeVisible();
     });
 
-    test('Verify cart items and quantities after login', async ({page}) => {
+    test('Verify cart items and quantities after login', async ({page, registeredUser}) => {
         await mainPage.open();
         await mainPage.firstFeaturedItem.hover();
         await mainPage.viewfirstFeaturedItem.click();
+        await expect(page).toHaveURL(/\/product_details\/1$/);
+        await expect(productPage.quantityField).toBeVisible();
         await productPage.quantityField.fill('5');
         await productPage.addToCart.click();
+        await expect(mainPage.productAddedMessage).toBeVisible();
         await productPage.continueShopping.click();
         await authPage.openSignUpLoginPage();
-        await authPage.loginEmailField.fill(validUser.email);
-        await authPage.loginPasswordField.fill(validUser.password);
+        await authPage.loginEmailField.fill(registeredUser.email);
+        await authPage.loginPasswordField.fill(registeredUser.password);
         await authPage.loginButton.click();
+        await expect(authPage.logoutLink).toBeVisible();
         await mainPage.cartCategory.click();
         await expect(page).toHaveTitle('Automation Exercise - Checkout');
         await expect(cartPage.product1).toBeVisible();
         await expect(cartPage.product1Quantity).toHaveText('5');
         await cartPage.deleteCartQuantity.click();
+        await expect(page.getByText('Cart is empty! Click here to buy products.')).toBeVisible();
     });
 
     test('Verify cart items and quantities after sign up', async ({page, user}) => {

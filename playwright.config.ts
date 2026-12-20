@@ -23,10 +23,19 @@ export default defineConfig({
   workers: isCI ? 1 : undefined,
 
   // Test reports
-  reporter: [
-    ['html', { open: isCI ? 'never' : 'on-failure' }],
-    ['allure-playwright'],
-  ],
+    // Test reports
+  reporter: isCI
+    ? [
+        ['github'],
+        ['list'],
+        ['html', { open: 'never' }],
+        ['allure-playwright'],
+      ]
+    : [
+        ['list'],
+        ['html', { open: 'on-failure' }],
+        ['allure-playwright'],
+      ],
 
   // Shared settings
   use: {

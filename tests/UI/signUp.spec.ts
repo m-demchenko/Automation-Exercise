@@ -17,6 +17,9 @@ test.describe('Sign Up And Login Tests', () => {
     await signupPage.enterMaleAccountInfo(user);
     await signupPage.submitRegistrationForm();
     await expect(page.getByText('Account Created!')).toBeVisible();
+    await page.getByRole('link', { name: /Continue$/ }).click();
+    await page.getByRole('link', { name: /Delete Account$/ }).click();
+    await expect(page.getByText('Account Deleted!')).toBeVisible();
   });
 
     test('Sign Up with valid data (Female)', async ({ page, user }) => {
@@ -25,6 +28,9 @@ test.describe('Sign Up And Login Tests', () => {
     await signupPage.enterFemaleAccountInfo(user);
     await signupPage.submitRegistrationForm();
     await expect(page.getByText('Account Created!')).toBeVisible();
+    await page.getByRole('link', { name: /Continue$/ }).click();
+    await page.getByRole('link', { name: /Delete Account$/ }).click();
+    await expect(page.getByText('Account Deleted!')).toBeVisible();
   });
 
     test('Register user with existing email', async ({ page }) => {

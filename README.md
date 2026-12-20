@@ -48,7 +48,7 @@ Make sure the following tools are installed:
 Clone the repository:
 
 ```bash
-git clone https://github.com/danang3r/Automation-Exercise.git
+git clone https://github.com/m-demchenko/Automation-Exercise.git
 cd Automation-Exercise
 ```
 
@@ -110,6 +110,13 @@ npx playwright test tests/UI/login.spec.ts
 
 ```bash
 npx playwright test -g "test title"
+```
+
+For the shared demo site, a single worker may be more reliable when the server
+reports heavy load or a full queue:
+
+```bash
+npx playwright test --project=chromium --workers=1
 ```
 
 ### Playwright UI mode
@@ -239,6 +246,11 @@ The UI test suite covers the main scenarios available on the [Automation Exercis
 - Contact form submission
 - Subscription functionality
 - Test Cases page verification
+- Contact Us privacy and dialog behavior, including prevented external form submissions
+
+The `contactUsPrivacyGuard` fixture intercepts Contact Us submission attempts
+and test-specific data markers. Tests fail if a guarded request is observed,
+which helps keep test data local and prevents accidental external submissions.
 
 ### API Tests
 
@@ -268,4 +280,4 @@ Account-related tests generate unique email addresses and clean up temporary acc
 **Target application:** [Automation Exercise](https://automationexercise.com)  
 **Test framework:** Playwright Test  
 **Language:** TypeScript  
-**Repository:** [danang3r/Automation-Exercise](https://github.com/danang3r/Automation-Exercise)
+**Repository:** [m-demchenko/Automation-Exercise](https://github.com/m-demchenko/Automation-Exercise)
