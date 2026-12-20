@@ -24,22 +24,18 @@ test.describe('Login Tests', () => {
     const invalidUser = { ...validUser, email: 'invalid-email' };
     await loginPage.enterLoginValidCredentials(invalidUser);
     await loginPage.clickLoginButton();
-    const validationMessage = await loginPage.emailInput.evaluate(
-    (element: any) => element.validationMessage
-  );
+    const validationMessage = await loginPage.loginEmailField.evaluate(
+      (element: HTMLInputElement) => element.validationMessage
+    );
     expect(validationMessage).not.toBe('');
   });
 
   test('Login with invalid password', async ({}) => {
     await loginPage.openSignUpLoginPage();
-    const invalidUser = { ...invalidPasswordUser, password: 'WrongPassword123!' };
-    await loginPage.enterLoginValidCredentials(invalidUser);
+    await loginPage.enterLoginValidCredentials(invalidPasswordUser);
     await loginPage.clickLoginButton();
-    
-    const validationMessage = await loginPage.emailInput.evaluate(
-    (element: any) => element.validationMessage
-  );
-    expect(validationMessage).not.toBe('');
+    await expect(loginPage.page.getByText('Your email or password is incorrect!', { exact: true }))
+      .toBeVisible();
   });
 
   test('Logout user', async ({ page }) => {  

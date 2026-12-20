@@ -45,11 +45,13 @@ export class MainPage {
     this.categoryBlock = page.locator("//div[@class='panel-group category-products']");
     this.brandsBlock = page.locator("//div[@class='brands_products']");
     this.featuredItems = page.locator("//div[@class='features_items']");
-    this.firstFeaturedItem = page.locator("(//div[@class='single-products'])[1]");
-    this.viewfirstFeaturedItem = page.getByRole('link', { name: /View Product$/ }).first();
-    this.secondFeaturedItem = page.locator("(//div[@class='single-products'])[2]");
-    this.firstItemAddToCartBtnFromOverlay = this.firstFeaturedItem.locator("a[data-product-id='1']").last();
-    this.secondItemAddToCartBtnFromOverlay = this.secondFeaturedItem.locator("a[data-product-id='2']").last();
+    this.firstFeaturedItem = page.locator('.features_items .product-image-wrapper').first();
+    this.viewfirstFeaturedItem = this.firstFeaturedItem.getByRole('link', { name: /View Product$/ });
+    this.secondFeaturedItem = page.locator('.features_items .product-image-wrapper').nth(1);
+    this.firstItemAddToCartBtnFromOverlay =
+      this.firstFeaturedItem.locator('.product-overlay a[data-product-id="1"]');
+    this.secondItemAddToCartBtnFromOverlay =
+      this.secondFeaturedItem.locator('.product-overlay a[data-product-id="2"]');
     this.viewCartButtonModalWindow = page
       .locator('#cartModal')
       .getByRole('link', { name: 'View Cart', exact: true });

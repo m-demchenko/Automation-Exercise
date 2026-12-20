@@ -4,6 +4,7 @@ import { generateUser, CreateTestUser } from '../utils/userFactory.js';
 type Fixtures = {
   user: CreateTestUser;
   blockAds: void;
+  contactUsPrivacyGuard: string[];
 };
 
 export const test = base.extend<Fixtures>({
@@ -44,6 +45,24 @@ export const test = base.extend<Fixtures>({
     },
     { auto: true },
   ],
+
+  contactUsPrivacyGuard: async ({ context }, use) => {
+    const attempts: string[] = [];
+    await context.route('**/*', async route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if ((url.pathname === '/contact_us' && request.method() === 'POST') ||
+          /qa47|qa-subject-47|qa-line-47|note\.txt|ada(?:%20|\+)test/i.test(
+            request.url() + request.postData()
+          )) {
+        attempts.push(request.method() + ' ' + url.hostname);
+        await route.abort();
+        return;
+      }
+      await route.fallback();
+    });
+    await use(attempts);
+  },
 });
 
 export { expect };

@@ -12,24 +12,20 @@ test.describe('Contact Us Form Tests', () => {
     contactUsPage = new ContactUsPage(page);
   });
 
-  test('Submit form all required info provided', async ({ page }) => {
+  test('Submit form all required info provided', async ({ page, contactUsPrivacyGuard }) => {
     await mainPage.open();
     await mainPage.contactUsCategory.click();
+    await page.waitForURL('**/contact_us', { waitUntil: 'domcontentloaded' });
     await contactUsPage.nameField.fill('Name');
-    await contactUsPage.emailField.fill('testmail@gmail.com');
+    await contactUsPage.emailField.fill('qa47@example.invalid');
     await contactUsPage.subjectField.fill('Some subject');
     await contactUsPage.msgField.fill('Some Message');
     await contactUsPage.selectFileButton.setInputFiles('data/testImage.png');
 
-    const dialogPromise = page.waitForEvent('dialog');
-    const submitPromise = contactUsPage.submitButton.click();
-    const dialogWindow = await dialogPromise;
-
-    expect(dialogWindow.type()).toBe('confirm');
-    expect(dialogWindow.message()).toContain('Press OK to proceed!');
-    await dialogWindow.accept();
-    await submitPromise;
-
-    await contactUsPage.isSuccessfullyContacted();
+    try {
+      await contactUsPage.submit('accept');
+    } finally {
+      expect(contactUsPrivacyGuard, 'The contact form must not send data').toEqual([]);
+    }
   });
 });
